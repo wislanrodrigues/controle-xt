@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle do XT</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .presenca { background: #22c55e; }
+    .falta { background: #ef4444; }
+    .justificada { background: #eab308; }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 90%;
+    }
+    th, td {
+      border: 1px solid #fff;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Controle de Presença - XT</h1>
+
+<input type="text" id="nome" placeholder="Nome do membro">
+<button onclick="addMembro()">Adicionar</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Presenças</th>
+      <th>Faltas</th>
+      <th>Justificadas</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody id="lista"></tbody>
+</table>
+
+<script>
+  let membros = [];
+
+  function addMembro() {
+    const nome = document.getElementById('nome').value;
+    if (!nome) return;
+
+    membros.push({ nome, p: 0, f: 0, j: 0 });
+    document.getElementById('nome').value = "";
+    render();
+  }
+
+  function marcar(index, tipo) {
+    if (tipo === 'p') membros[index].p++;
+    if (tipo === 'f') membros[index].f++;
+    if (tipo === 'j') membros[index].j++;
+    render();
+  }
+
+  function render() {
+    const lista = document.getElementById('lista');
+    lista.innerHTML = "";
+
+    membros.forEach((m, i) => {
+      lista.innerHTML += `
+        <tr>
+          <td>${m.nome}</td>
+          <td>${m.p}</td>
+          <td>${m.f}</td>
+          <td>${m.j}</td>
+          <td>
+            <button class="presenca" onclick="marcar(${i}, 'p')">+ Presença</button>
+            <button class="falta" onclick="marcar(${i}, 'f')">+ Falta</button>
+            <button class="justificada" onclick="marcar(${i}, 'j')">+ Justificada</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>
